@@ -11,11 +11,16 @@ const pop = () => WindowStack.current.pop();
 const lists = () => importNow("pebble-ui/lists");
 const dialogs = () => importNow("pebble-ui/dialogs");
 
-// Checkbox list: the choices persist across openings, as the C window's statics do.
+// Both lists show the same four rows (CHECKBOX_WINDOW_NUM_ROWS and
+// RADIO_BUTTON_WINDOW_NUM_ROWS are both 4 in the C code); one array serves
+// both, which keeps the compiled code under the emulator's ceiling.
 const CHECKBOX_WINDOW_NUM_ROWS = 4;
+const choices = Array.from({ length: CHECKBOX_WINDOW_NUM_ROWS }, (_, i) => `Choice ${i}`);
+
+// Checkbox list: the choices persist across openings, as the C window's statics do.
 const checkboxSelections = new Array(CHECKBOX_WINDOW_NUM_ROWS).fill(false);
 const checkboxList = {
-	items: Array.from({ length: CHECKBOX_WINDOW_NUM_ROWS }, (_, i) => `Choice ${i}`),
+	items: choices,
 	checked: checkboxSelections,
 	onChange(index, checked) {
 		checkboxSelections[index] = checked;
@@ -29,9 +34,8 @@ const checkboxList = {
 };
 
 // Radio button list: the choice persists the same way.
-const RADIO_BUTTON_WINDOW_NUM_ROWS = 4;
 const radioList = {
-	items: Array.from({ length: RADIO_BUTTON_WINDOW_NUM_ROWS }, (_, i) => `Choice ${i}`),
+	items: choices,
 	choice: 0,
 	onChange(index) {
 		radioList.choice = index;

@@ -4,7 +4,7 @@ import { StatusBar } from "pebble-ui/StatusBar";
 import Timer from "timer";
 import View from "pebble-ui/View";
 
-const PROGRESS_BAR_WINDOW_SIZE = { w: screen.width, h: 1 }; // System default (144 in the C code: the original screen's width)
+// PROGRESS_BAR_WINDOW_SIZE in the C code is 144 x 1 (the original screen's width): here the screen's width, 1 px high.
 const PROGRESS_BAR_WINDOW_DELTA = 33;
 
 class ProgressBarBehavior extends View.Behavior {
@@ -24,8 +24,8 @@ class ProgressBarBehavior extends View.Behavior {
 	}
 	// graphics_draw_line from (0, 0) to (width, 0): width + 1 pixels
 	draw(container) {
-		const width = Math.trunc((this.progress / 100) * PROGRESS_BAR_WINDOW_SIZE.w);
-		container.last.coordinates = { left: 0, top: STATUS_BAR_LAYER_HEIGHT - 2, width: width + 1, height: PROGRESS_BAR_WINDOW_SIZE.h };
+		const width = Math.trunc((this.progress / 100) * screen.width);
+		container.last.coordinates = { left: 0, top: STATUS_BAR_LAYER_HEIGHT - 2, width: width + 1, height: 1 };
 	}
 }
 
@@ -33,7 +33,7 @@ const ProgressBarContainer = Container.template($ => ({
 	skin: solidSkin(PBL_IF_COLOR_ELSE(GColor.DarkCandyAppleRed, GColor.Black)), Behavior: $.constructor.Behavior,
 	contents: [
 		StatusBar({ color: GColor.White, dotted: true }),
-		Content($, { left: 0, top: STATUS_BAR_LAYER_HEIGHT - 2, width: 1, height: PROGRESS_BAR_WINDOW_SIZE.h, skin: solidSkin(GColor.White) }),
+		Content($, { left: 0, top: STATUS_BAR_LAYER_HEIGHT - 2, width: 1, height: 1, skin: solidSkin(GColor.White) }),
 	],
 }));
 
